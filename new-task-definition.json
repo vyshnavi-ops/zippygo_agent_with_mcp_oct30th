@@ -1,0 +1,114 @@
+{
+    "family": "zippygo-voice-agent-v2",
+    "taskRoleArn": "arn:aws:iam::255041786095:role/ecsTaskRole",
+    "executionRoleArn": "arn:aws:iam::255041786095:role/ecsTaskExecutionRole",
+    "networkMode": "awsvpc",
+    "requiresCompatibilities": ["FARGATE"],
+    "cpu": "2048",
+    "memory": "4096",
+    "containerDefinitions": [
+        {
+            "name": "voice-agent-v2",
+            "image": "255041786095.dkr.ecr.us-east-1.amazonaws.com/zippygo-voice-agent:latest",
+            "essential": true,
+            "environment": [
+                {
+                    "name": "FRAMEWORK_MODE",
+                    "value": "livekit_agents"
+                },
+                {
+                    "name": "MULTI_ROOM_MODE",
+                    "value": "true"
+                },
+                {
+                    "name": "AWS_REGION",
+                    "value": "us-east-1"
+                },
+                {
+                    "name": "USE_REAL_APIS",
+                    "value": "False"
+                },
+                {
+                    "name": "MAX_CONCURRENT_ROOMS",
+                    "value": "50"
+                },
+                {
+                    "name": "LOG_LEVEL",
+                    "value": "INFO"
+                },
+                {
+                    "name": "RUN_MODE",
+                    "value": "agent"
+                },
+                {
+                    "name": "USE_DYNAMODB",
+                    "value": "true"
+                },
+                {
+                    "name": "PRODUCTION",
+                    "value": "true"
+                },
+                {
+                    "name": "MCP_BASE_URL",
+                    "value": "https://flights-mcp.zippygo.ai/mcp"
+                },
+                {
+                    "name": "MCP_TIMEOUT",
+                    "value": "30"
+                }
+            ],
+            "secrets": [
+                {
+                    "name": "LIVEKIT_URL",
+                    "valueFrom": "arn:aws:secretsmanager:us-east-1:255041786095:secret:zippygo/livekit_keys:LIVEKIT_URL::"
+                },
+                {
+                    "name": "LIVEKIT_API_KEY",
+                    "valueFrom": "arn:aws:secretsmanager:us-east-1:255041786095:secret:zippygo/livekit_keys:LIVEKIT_API_KEY::"
+                },
+                {
+                    "name": "LIVEKIT_API_SECRET",
+                    "valueFrom": "arn:aws:secretsmanager:us-east-1:255041786095:secret:zippygo/livekit_keys:LIVEKIT_API_SECRET::"
+                },
+                {
+                    "name": "OPENAI_API_KEY",
+                    "valueFrom": "arn:aws:secretsmanager:us-east-1:255041786095:secret:zippygo_voice_agent_credentials:OPENAI_API_KEY::"
+                },
+                {
+                    "name": "DUFFEL_API_KEY",
+                    "valueFrom": "arn:aws:secretsmanager:us-east-1:255041786095:secret:zippygo_voice_agent_credentials:DUFFEL_API_KEY::"
+                },
+                {
+                    "name": "NMI_API_KEY",
+                    "valueFrom": "arn:aws:secretsmanager:us-east-1:255041786095:secret:zippygo_voice_agent_credentials:NMI_API_KEY::"
+                },
+                {
+                    "name": "NMI_USERNAME",
+                    "valueFrom": "arn:aws:secretsmanager:us-east-1:255041786095:secret:zippygo_voice_agent_credentials:NMI_USERNAME::"
+                },
+                {
+                    "name": "NMI_PASSWORD",
+                    "valueFrom": "arn:aws:secretsmanager:us-east-1:255041786095:secret:zippygo_voice_agent_credentials:NMI_PASSWORD::"
+                }
+            ],
+            "logConfiguration": {
+                "logDriver": "awslogs",
+                "options": {
+                    "awslogs-group": "/ecs/zippygo-voice-agent-v2",
+                    "awslogs-region": "us-east-1",
+                    "awslogs-stream-prefix": "ecs"
+                }
+            },
+            "healthCheck": {
+                "command": [
+                    "CMD-SHELL",
+                    "kill -0 1 2>/dev/null || exit 1"
+                ],
+                "interval": 30,
+                "timeout": 10,
+                "retries": 3,
+                "startPeriod": 90
+            }
+        }
+    ]
+}

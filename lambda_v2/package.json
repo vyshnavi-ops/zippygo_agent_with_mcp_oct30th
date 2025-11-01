@@ -1,0 +1,23 @@
+{
+  "name": "zippygo-token-service",
+  "version": "2.0.0",
+  "description": "ZippyGo Lambda Token Service with device-based room isolation",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "livekit-server-sdk": "^2.6.0",
+    "@aws-sdk/client-secrets-manager": "^3.600.0",
+    "@aws-sdk/client-dynamodb": "^3.600.0"
+  },
+  "keywords": [
+    "livekit",
+    "aws",
+    "lambda",
+    "token",
+    "voice"
+  ],
+  "author": "ZippyGo",
+  "license": "MIT"
+}
